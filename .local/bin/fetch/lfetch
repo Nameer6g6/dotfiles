@@ -44,11 +44,6 @@ shell_version() {
     esac
 }
 
-# Get uptime
-uptime() {
-    uptime | gawk '{ printf $1 }'
-}
-
 display_bar() {
     echo -e "\e[41m     \e[42m     \e[43m     \e[44m     \e[45m     \e[46m     \e[47m     \e[0m"
 }
