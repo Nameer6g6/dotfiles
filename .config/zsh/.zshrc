@@ -110,8 +110,12 @@ c_user='#7aa2f7' c_host='#7aa2f7' c_frame='#565f89' c_accent='#bb9af7' c_tag='#7
 # C) Deep purple user, blue host, grey frame
 # c_user='#9d7cd8' c_host='#7aa2f7' c_frame='#565f89' c_accent='#bb9af7' c_tag='#7aa2f7' c_err='#f7768e'
 
-# Normal prompt
-PROMPT='%(?..%F{$c_err}%?%f )%F{$c_user}%n%f@%F{$c_host}%m%f:${vcs_info_msg_0_}%B %F{$c_accent}λ%(!.#.>)%b%f%E '
+# Normal prompt: the nix layout 2 frame without the nix tag
+#   ╭─[user@host]─[~/path (branch)]
+#   ╰─λ
+PROMPT='%(?..%F{$c_err}%?%f )%F{$c_frame}╭─[%f%F{$c_user}%n%f@%F{$c_host}%m%F{$c_frame}]─[%f${vcs_info_msg_0_}%F{$c_frame}]%f'$'\n''%F{$c_frame}╰─%f%F{$c_accent}%Bλ%b%f '
+# Old one-line prompt:  user@host:~/path (branch) λ>
+# PROMPT='%(?..%F{$c_err}%?%f )%F{$c_user}%n%f@%F{$c_host}%m%f:${vcs_info_msg_0_}%B %F{$c_accent}λ%(!.#.>)%b%f%E '
 
 # Inside `nix develop` or `nix shell` (its packages put /nix/store on PATH)
 # the prompt switches to one of these layouts. Keep one uncommented.
