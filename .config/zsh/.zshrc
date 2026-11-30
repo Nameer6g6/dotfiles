@@ -52,9 +52,9 @@ autoload +X VCS_INFO_nvcsformats
 functions[VCS_INFO_nvcsformats]=${functions[VCS_INFO_nvcsformats]/local -a msgs/}
 # # Lines for vcs_info prompt configuration
 zstyle ':vcs_info:*' check-for-changes true
-zstyle ':vcs_info:*' stagedstr '%{%F{green}%B%}●%{%b%f%}'
-zstyle ':vcs_info:*' unstagedstr '%{%F{red}%B%}●%{%b%f%}'
-zstyle ':vcs_info:*' formats '%{%F{cyan}%}%45<…<%R%<</%{%f%}%{%F{green}%}(%25>…>%b%<<)%{%f%}%{%F{cyan}%}%S%{%f%}%c%u'
+zstyle ':vcs_info:*' stagedstr '%{%F{#7dcfff}%B%}●%{%b%f%}'
+zstyle ':vcs_info:*' unstagedstr '%{%F{#f7768e}%B%}●%{%b%f%}'
+zstyle ':vcs_info:*' formats '%{%F{cyan}%}%45<…<%R%<</%{%f%}%{%F{#9d7cd8}%}(%25>…>%b%<<)%{%f%}%{%F{cyan}%}%S%{%f%}%c%u'
 zstyle ':vcs_info:*' actionformats '%{%F{cyan}%}%45<…<%R%<</%{%f%}%{%F{red}%}(%a|%m)%{%f%}%{%F{cyan}%}%S%{%f%}%c%u'
 zstyle ':vcs_info:*' nvcsformats '%{%F{cyan}%}%~%{%f%}'
 zstyle ':vcs_info:git:*' patch-format '%10>…>%p%<< (%n applied)'
@@ -92,8 +92,49 @@ function +vi-git-remote-staged() {
 }
 autoload -Uz vcs_info
 function precmd() { vcs_info; }
+# `nix develop` / `nix shell` open zsh instead of plain bash
+(( $+commands[nix-your-shell] )) && source <(nix-your-shell zsh)
 setopt prompt_subst
-PROMPT='%(?..%{%F{red}%}%?%{%f%} )%{%F{green}%}%n%{%f%}@%{%F{red}%}%m%{%f%}:${vcs_info_msg_0_}%{%B%} %{%F{magenta}%}λ%(!.#.>)%{%b%E%}%{%f%} '
+# Prompt colours, used by the normal prompt and the nix one below.
+# Keep one palette uncommented. Hex colours are Tokyo Night Storm (the
+# terminal theme); plain names use the terminal's own 16 colours.
+#   user/host: user@host   frame: ╭─[ ]─ lines (nix only)
+#   accent: λ              tag: nix sign + flake name (nix only)
+# λ is always purple (Tokyo Night #bb9af7); user and host always differ.
+# Default: terminal's own blue user, red host
+# c_user=blue c_host=red c_frame=default c_accent='#bb9af7' c_tag=blue c_err=red
+# A) Blue user@host (white @), grey frame
+c_user='#7aa2f7' c_host='#7aa2f7' c_frame='#565f89' c_accent='#bb9af7' c_tag='#7aa2f7' c_err='#f7768e'
+# B) Cyan user, blue host, grey frame
+# c_user='#7dcfff' c_host='#7aa2f7' c_frame='#565f89' c_accent='#bb9af7' c_tag='#7aa2f7' c_err='#f7768e'
+# C) Deep purple user, blue host, grey frame
+# c_user='#9d7cd8' c_host='#7aa2f7' c_frame='#565f89' c_accent='#bb9af7' c_tag='#7aa2f7' c_err='#f7768e'
+
+# Normal prompt
+PROMPT='%(?..%F{$c_err}%?%f )%F{$c_user}%n%f@%F{$c_host}%m%f:${vcs_info_msg_0_}%B %F{$c_accent}λ%(!.#.>)%b%f%E '
+
+# Inside `nix develop` or `nix shell` (its packages put /nix/store on PATH)
+# the prompt switches to one of these layouts. Keep one uncommented.
+if [[ -n $IN_NIX_SHELL || $PATH == */nix/store/* ]]; then
+  # Name beside the nix sign: the dev shell's name (mkShell { name = ...; }),
+  # else the folder `nix develop` ran in; `nix shell` has no flake, so "shell"
+  _nix_name=${name%-env}
+  [[ -z $_nix_name || $_nix_name == nix-shell ]] && _nix_name=${PWD:t}
+  [[ -z $IN_NIX_SHELL ]] && _nix_name=shell
+
+  # 1) Powerline blocks:   nix · name  ~/path (branch)  λ
+  # PROMPT='%(?..%F{$c_err}%?%f )%K{$c_tag}%F{black}%B  nix${_nix_name:+ · $_nix_name} %b%f%k%F{$c_tag}%K{236}%f ${vcs_info_msg_0_} %k%F{236}%f %F{$c_accent}%Bλ%b%f '
+
+  # 2) Two-line frame:  ╭─[ nix · name]─[user@host]─[~/path (branch)]
+  #                     ╰─λ
+  PROMPT='%(?..%F{$c_err}%?%f )%F{$c_frame}╭─[%f%F{$c_tag}%B nix${_nix_name:+ · $_nix_name}%b%F{$c_frame}]─[%f%F{$c_user}%n%f@%F{$c_host}%m%F{$c_frame}]─[%f${vcs_info_msg_0_}%F{$c_frame}]%f'$'\n''%F{$c_frame}╰─%f%F{$c_accent}%Bλ%b%f '
+
+  # 3) One line + tag:  [ nix · name] user@host ~/path (branch) ❯
+  # PROMPT='%(?..%F{$c_err}%?%f )%F{$c_tag}%B[ nix${_nix_name:+ · $_nix_name}]%b%f %F{$c_user}%n%f@%F{$c_host}%m%f ${vcs_info_msg_0_} %F{$c_accent}%B❯%b%f '
+
+  # 4) Minimal snowflake:  ❄ nix · name ~/path (branch) ❯
+  # PROMPT='%(?..%F{$c_err}%?%f )%F{$c_tag}%B❄ nix${_nix_name:+ · $_nix_name}%b%f ${vcs_info_msg_0_} %F{$c_accent}%B❯%b%f '
+fi
 # End of lines for vcs_info prompt configuration
 
 autoload -U edit-command-line
@@ -232,9 +273,9 @@ fi
 asfc() { curl -s -X POST http://localhost:1242/Api/Command -H 'Content-Type: application/json' -d "{\"Command\":\"$*\"}" | jq -r .Result; }
 # Farm only the given Steam app ID: clear the ASF queue, add it, resume
 asffarm() {
-	local q=$(asfc fq main | sed 's/^<main> //')
-	[[ $q == *empty* ]] || asfc fqrm main "${q// /}"
-	asfc fqadd main "$1" && asfc resume main
+  local q=$(asfc fq main | sed 's/^<main> //')
+  [[ $q == *empty* ]] || asfc fqrm main "${q// /}"
+  asfc fqadd main "$1" && asfc resume main
 }
 
 # Syntax highlighting goes last so it wraps every widget defined above
@@ -247,6 +288,9 @@ for f in /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.
   /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh \
   ${HOMEBREW_PREFIX:-/opt/homebrew}/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh \
   /usr/local/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh; do
-  [[ -r $f ]] && { source "$f"; break; }
+  [[ -r $f ]] && {
+    source "$f"
+    break
+  }
 done
 unset f
