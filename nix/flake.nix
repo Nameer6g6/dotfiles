@@ -1,9 +1,9 @@
 # CLI tools for both machines (Arch and macOS), installed as one Nix profile
 # entry:
 #
-#   nix profile add ~/dotfiles              # first time
-#   nix flake update --flake ~/dotfiles     # bump nixpkgs (flake.lock)
-#   nix profile upgrade dotfiles            # apply edits / updates
+#   nix profile add ~/dotfiles/nix              # first time
+#   nix flake update --flake ~/dotfiles/nix     # bump nixpkgs (flake.lock)
+#   nix profile upgrade nix                     # apply edits / updates
 #
 # Adding or removing a package here and upgrading is the whole workflow;
 # `nix profile rollback` undoes the last change.
@@ -83,7 +83,6 @@
             nil
             nixfmt
             statix
-            omnisharp-roslyn # C#
             netcoredbg
             csharpier
             vtsls # TypeScript
