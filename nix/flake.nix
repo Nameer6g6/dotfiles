@@ -32,6 +32,7 @@
           paths = pkgs.lib.filter (pkgs.lib.meta.availableOn pkgs.stdenv.hostPlatform) (with pkgs; [
             # Terminal & shell
             tmux
+            nix-your-shell # nix develop/shell drop into zsh, not bash
             neovim
             eza
             fzf
