@@ -3,7 +3,8 @@ return {
     "stevearc/conform.nvim",
     opts = {
       formatters_by_ft = {
-        zsh = { "shfmt" },
+        -- no zsh: shfmt parses it as bash and breaks zsh syntax
+        -- (e.g. ${arr[a-b]} keys become "a - b", $+commands[x-y] too)
         bash = { "shfmt" },
         nix = { "alejandra", "nixfmt", "nixpkgsfmt", stop_after_first = true },
         rust = { "rustfmt" },

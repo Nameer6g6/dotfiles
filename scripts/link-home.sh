@@ -6,7 +6,8 @@ usage() {
 Usage: scripts/link-home.sh [--dry-run] [--force] [--backup]
 
 Symlink selected home dotfiles and each direct file or directory inside
-.config, .local, and .tmp into the matching location under $HOME.
+.config and .local into the matching location under $HOME. Linux only:
+on macOS use macos/bootstrap.sh.
 
 Options:
   -n, --dry-run  Show what would be linked without changing anything
@@ -34,6 +35,11 @@ done
 if [ "$force" -eq 1 ] && [ "$backup" -eq 1 ]; then
   echo "Use only one of --force or --backup." >&2
   exit 2
+fi
+
+if [ "$(uname -s)" = Darwin ]; then
+  echo "macOS: use macos/bootstrap.sh (this links Linux-only configs too)." >&2
+  exit 1
 fi
 
 script_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
@@ -85,10 +91,10 @@ home_dotfiles='
 .inputrc:.inputrc
 .tmux.conf:.tmux.conf
 .xmodmap:.xmodmap
+.XCompose:.XCompose
 xmonad.hs:.xmonad.hs
 .zprofile:.zprofile
 .zshenv:.zshenv
-.zshrc:.zshrc
 '
 
 while IFS=: read -r src_name dest_name; do
@@ -106,7 +112,7 @@ done <<EOF
 $home_dotfiles
 EOF
 
-for base in .config .local .tmp; do
+for base in .config .local; do
   dir=$repo_dir/$base
 
   if [ ! -d "$dir" ]; then
@@ -128,6 +134,6 @@ for base in .config .local .tmp; do
 done
 
 if [ "$found_source" -eq 0 ]; then
-  echo "No home dotfiles, .config, .local, or .tmp directory found in $repo_dir." >&2
+  echo "No home dotfiles, .config or .local directory found in $repo_dir." >&2
   exit 1
 fi
