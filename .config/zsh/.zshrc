@@ -250,3 +250,6 @@ for f in /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.
   [[ -r $f ]] && { source "$f"; break; }
 done
 unset f
+
+# opencode
+export PATH=/home/angron/.opencode/bin:$PATH
