@@ -135,6 +135,8 @@ step "macOS defaults"
 defaults write -g KeyRepeat -int 2
 defaults write -g InitialKeyRepeat -int 15
 defaults write -g ApplePressAndHoldEnabled -bool false
+# Top row sends F1–F12; Fn+key gives brightness/volume
+defaults write -g com.apple.keyboard.fnState -bool true
 # Ctrl+Cmd+drag anywhere in a window moves it, like xmonad's mod+drag
 defaults write -g NSWindowShouldDragOnGesture -bool true
 defaults write com.apple.dock autohide -bool true
