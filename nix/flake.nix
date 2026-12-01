@@ -1,9 +1,12 @@
 # CLI tools for both machines (Arch and macOS), installed as one Nix profile
 # entry:
 #
-#   nix profile add ~/dotfiles/nix              # first time
-#   nix flake update --flake ~/dotfiles/nix     # bump nixpkgs (flake.lock)
-#   nix profile upgrade nix                     # apply edits / updates
+#   nix profile add path:$HOME/dotfiles/nix#dotfiles   # first time
+#   nix flake update --flake ~/dotfiles/nix            # bump nixpkgs (flake.lock)
+#   nix profile upgrade dotfiles                       # apply edits / updates
+#
+# `path:` + `#dotfiles` is what names the entry "dotfiles"; a plain
+# ~/dotfiles/nix ref becomes git+file:…?dir=nix and is named "nix"
 #
 # Adding or removing a package here and upgrading is the whole workflow;
 # `nix profile rollback` undoes the last change.
@@ -24,8 +27,9 @@
         f (import nixpkgs { inherit system; config.allowUnfree = true; }));
     in
     {
-      packages = forAllSystems (pkgs: {
-        default = pkgs.buildEnv {
+      packages = forAllSystems (pkgs: rec {
+        default = dotfiles;
+        dotfiles = pkgs.buildEnv {
           name = "dotfiles";
           # Packages nixpkgs doesn't build for this OS (e.g. Linux-only ones
           # on the Mac) are skipped instead of failing the whole profile

@@ -62,7 +62,7 @@ alias \
   duLsHid="du -sch .[!.]* * | sort -h" \
   yt="yt-dlp --embed-metadata -i" \
   xmonadRecompile="PATH=/usr/bin xmonad --recompile" \
-  nixUpdate="nix flake update --flake ~/dotfiles/nix && nix profile upgrade nix" \
+  nixUpdate="nix flake update --flake ~/dotfiles/nix && nix profile upgrade dotfiles" \
   sysSleep="sleep 3 && systemctl suspend"
 #  	cp="cp -iv" \
 #  	mv="mv -iv" \

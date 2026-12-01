@@ -83,12 +83,16 @@ fi
 # shellcheck disable=SC1090
 . "$nix_sh"
 nix_flags="--extra-experimental-features nix-command --extra-experimental-features flakes"
-if nix $nix_flags profile list 2>/dev/null | grep -q "dotfiles?dir=nix"; then
-  nix $nix_flags profile upgrade nix
-else
-  nix $nix_flags profile add "$repo/nix"
-fi
-unset nix_sh nix_flags
+nix_list=$(nix $nix_flags profile list --json 2>/dev/null)
+case $nix_list in
+*'"dotfiles":'*) nix $nix_flags profile upgrade dotfiles ;;
+*)
+  # Older setups named the entry "nix", after the flake's directory
+  case $nix_list in *'"nix":'*) nix $nix_flags profile remove nix ;; esac
+  nix $nix_flags profile add "path:$repo/nix#dotfiles"
+  ;;
+esac
+unset nix_sh nix_flags nix_list
 
 step "Alacritty"
 # Homebrew disabled the cask (not notarized), so install the release DMG
