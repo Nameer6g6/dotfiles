@@ -5,11 +5,17 @@ return {
   },
   {
     "itchyny/calendar.vim",
-    enabled = false,
-    config = function()
-      vim.g.calendar_google_calendar = 1
-      vim.g.calendar_google_task = 1
-      vim.cmd("source ~/.cache/calendar.vim/credentials.vim")
+    cmd = "Calendar",
+    init = function()
+      -- Google sync needs your own OAuth client: g:calendar_google_client_id,
+      -- g:calendar_google_client_secret and g:calendar_google_api_key in this
+      -- file (outside the repo). Without it the calendar still works locally.
+      local creds = vim.fn.expand("~/.cache/calendar.vim/credentials.vim")
+      if vim.fn.filereadable(creds) == 1 then
+        vim.g.calendar_google_calendar = 1
+        vim.g.calendar_google_task = 1
+        vim.cmd.source(creds)
+      end
     end,
   },
   {

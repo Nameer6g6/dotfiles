@@ -298,3 +298,6 @@ for f in /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.
   }
 done
 unset f
+
+# opencode
+export PATH=/home/angron/.opencode/bin:$PATH
