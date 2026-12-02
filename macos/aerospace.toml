@@ -72,15 +72,15 @@ cmd-alt-ctrl-h = 'resize smart -50'   # mod-h shrink
 cmd-alt-ctrl-l = 'resize smart +50'   # mod-l expand
 
 # mod-1..9: greedyView, so a workspace shown on the other monitor swaps over
-cmd-alt-ctrl-1 = 'summon-workspace 1'
-cmd-alt-ctrl-2 = 'summon-workspace 2'
-cmd-alt-ctrl-3 = 'summon-workspace 3'
-cmd-alt-ctrl-4 = 'summon-workspace 4'
-cmd-alt-ctrl-5 = 'summon-workspace 5'
-cmd-alt-ctrl-6 = 'summon-workspace 6'
-cmd-alt-ctrl-7 = 'summon-workspace 7'
-cmd-alt-ctrl-8 = 'summon-workspace 8'
-cmd-alt-ctrl-9 = 'summon-workspace 9'
+cmd-alt-ctrl-1 = 'exec-and-forget ~/dotfiles/macos/bin/xmonad-layout view 1'
+cmd-alt-ctrl-2 = 'exec-and-forget ~/dotfiles/macos/bin/xmonad-layout view 2'
+cmd-alt-ctrl-3 = 'exec-and-forget ~/dotfiles/macos/bin/xmonad-layout view 3'
+cmd-alt-ctrl-4 = 'exec-and-forget ~/dotfiles/macos/bin/xmonad-layout view 4'
+cmd-alt-ctrl-5 = 'exec-and-forget ~/dotfiles/macos/bin/xmonad-layout view 5'
+cmd-alt-ctrl-6 = 'exec-and-forget ~/dotfiles/macos/bin/xmonad-layout view 6'
+cmd-alt-ctrl-7 = 'exec-and-forget ~/dotfiles/macos/bin/xmonad-layout view 7'
+cmd-alt-ctrl-8 = 'exec-and-forget ~/dotfiles/macos/bin/xmonad-layout view 8'
+cmd-alt-ctrl-9 = 'exec-and-forget ~/dotfiles/macos/bin/xmonad-layout view 9'
 
 # mod-shift-1..9: send the window, stay where you are
 cmd-alt-ctrl-shift-1 = 'move-node-to-workspace 1'
