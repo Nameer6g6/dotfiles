@@ -1,0 +1,30 @@
+# PyRadio Playlist File - Format:
+# name,url,encoding,icon,profile,buffering,force-http,volume,referer,player
+# --- Wort / Talk & Nachrichten (hoher Sprechanteil) ---
+Deutschlandfunk Nova (leicht),https://st03.sslstream.dlf.de/dlf/03/high/aac/stream.aac
+Deutschlandfunk,https://st01.sslstream.dlf.de/dlf/01/high/aac/stream.aac
+Deutschlandfunk Kultur,https://st02.sslstream.dlf.de/dlf/02/high/aac/stream.aac
+Deutschlandfunk - Dokumente und Debatten,https://st04.sslstream.dlf.de/dlf/04/high/aac/stream.aac
+BR24 (B5 aktuell),https://dispatcher.rndfnk.com/br/br24/live/mp3/mid
+Bayern 2 (Wissen und Kultur),https://dispatcher.rndfnk.com/br/br2/live/mp3/mid
+WDR 5 (Talk und Reportage),https://wdr-wdr5-live.icecast.wdr.de/wdr/wdr5/live/mp3/128/stream.mp3
+WDR 3 (Kultur),https://wdr-wdr3-live.icecast.wdr.de/wdr/wdr3/live/mp3/128/stream.mp3
+hr-iNFO,https://dispatcher.rndfnk.com/hr/hrinfo/live/mp3/high
+hr2-kultur,https://dispatcher.rndfnk.com/hr/hr2/live/mp3/high
+rbb24 Inforadio,https://dispatcher.rndfnk.com/rbb/inforadio/live/mp3/mid
+radioeins (rbb),https://dispatcher.rndfnk.com/rbb/radioeins/live/mp3/mid
+NDR Info,https://icecast.ndr.de/ndr/ndrinfo/niedersachsen/mp3/128/stream.mp3
+NDR Info (Hamburg),http://icecast.ndr.de/ndr/ndrinfo/hamburg/mp3/128/stream.mp3
+MDR Aktuell,http://mdr-284340-0.sslcast.mdr.de/mdr/284340/0/mp3/high/stream.mp3
+MDR Kultur,https://mdr-284310-0.sslcast.mdr.de/mdr/284310/0/mp3/high/stream.mp3
+SWR Aktuell,https://liveradio.swr.de/sw282p3/swraktuell/play.mp3
+SWR2 (Kultur),https://liveradio.swr.de/sw282p3/swr2/play.mp3
+# --- Musik mit Moderation (weniger Wort) ---
+1LIVE (jung),https://wdr-1live-live.icecast.wdr.de/wdr/1live/live/mp3/128/stream.mp3
+WDR 2,http://wdr-wdr2-rheinland.icecast.wdr.de/wdr/wdr2/rheinland/mp3/128/stream.mp3
+Bayern 3,https://dispatcher.rndfnk.com/br/br3/live/mp3/mid
+SWR3,https://liveradio.swr.de/sw282p3/swr3/play.mp3
+# --- Andere Varietaeten des Deutschen ---
+OE1 (Oesterreich - Kultur),https://orf-live.ors-shoutcast.at/oe1-q2a
+SRF 4 News (Schweiz),https://stream.srg-ssr.ch/m/drs4news/mp3_128
+BR Heimat (bayrischer Dialekt),https://dispatcher.rndfnk.com/br/brheimat/live/mp3/mid
