@@ -1,0 +1,12 @@
+# PyRadio Playlist File - Format:
+# name,url,encoding,icon,profile,buffering,force-http,volume,referer,player
+# --- Talk / News (hoechster Sprechanteil) ---
+NHK Radio 1 (NHKラジオ第1 - news and talk),https://masterpl.hls.nhkworld.jp/hls/r1/live/master.m3u8
+REPLAY NEWS 日本語 (news loop),https://replaynewsja.ice.infomaniak.ch/replaynewsja-128.mp3
+NHK World Radio Japan (multilingual),https://nhkworld-radio.nhkworld.jp/hls/live/nhkworld-radio-media2/index.m3u8
+FM Kahoku 78.7 (FMかほく - community talk),http://radio.kahoku.net:8000/
+Fred Film Radio 日本語 (film and culture),https://s10.webradio-hosting.com/proxy/fredradiojp/stream
+# --- Community FM: Musik mit japanischer Moderation ---
+Shonan Beach FM 78.9,http://shonanbeachfm.out.airtime.pro:8000/shonanbeachfm_a
+Kamakura FM,https://stream.laut.fm/kamakura
+Ottava (classical - japanese announcers),http://ottava2.out.airtime.pro:8000/ottava2_a
