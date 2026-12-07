@@ -81,6 +81,8 @@
             termdown
             pwgen
             yt-dlp
+            pyradio
+            mpv # pyradio's player, it doesn't bundle one
 
             # Language servers/formatters nvim uses from PATH (Mason would
             # need npm/cargo to build these)
