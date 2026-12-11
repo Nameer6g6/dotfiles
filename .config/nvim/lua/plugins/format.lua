@@ -23,6 +23,8 @@ return {
         css = { "prettierd", "prettier", "stylelint", stop_after_first = true },
         scss = { "prettierd", "prettier", "stylelint", stop_after_first = true },
         html = { "prettierd", "prettier", stop_after_first = true },
+        -- settings (leading commas) in ~/.config/sqruff/.sqruff
+        sql = { "sqruff" },
       },
       formatters = {
         shfmt = {

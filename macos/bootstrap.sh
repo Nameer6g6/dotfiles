@@ -115,7 +115,7 @@ for f in .zprofile .zshenv .tmux.conf .inputrc .ghci .haskeline; do
 done
 # Only what is useful on macOS; .local/share is deliberately not linked so
 # work-laptop app data doesn't end up in the dotfiles repo.
-for f in zsh aliasrc nvim alacritty wezterm lf git nix ctags flake8 pyradio gfold.toml stylua.toml; do
+for f in zsh aliasrc nvim alacritty wezterm lf git nix ctags flake8 pyradio sqruff gfold.toml stylua.toml; do
   [ -e "$repo/.config/$f" ] && link_tracked ".config/$f"
 done
 link_tracked .local/bin

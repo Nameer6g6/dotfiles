@@ -1,0 +1,10 @@
+# Global sqruff config (~/.config/sqruff/.sqruff); a project's own .sqruff
+# overrides it, e.g. to set the real dialect (postgres, tsql, bigquery...)
+[sqruff]
+dialect = ansi
+# LT04 (comma position) and LT09 (one select target per line) aren't in core
+rules = core,LT04,LT09
+
+# Haskell-style leading commas
+[sqruff:layout:type:comma]
+line_position = leading
