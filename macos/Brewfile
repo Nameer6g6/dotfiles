@@ -39,6 +39,9 @@ brew "gopass"
 brew "gnupg"
 brew "pinentry-mac"   # GUI passphrase prompt for gpg-agent
 
+# --- Apps ---
+cask "libreoffice"   # .docx/.xlsx/.pptx without MS Office
+
 # --- Fonts ---
 cask "font-fira-code"
 cask "font-fira-code-nerd-font"   # icons for eza --icons / lf
