@@ -3,6 +3,7 @@
 #   xmonad-layout next         mod-space: Tall -> Mirror Tall -> Tabbed -> Full
 #   xmonad-layout reset        mod-shift-space: back to Tall
 #   xmonad-layout swap-master  mod-return: swap the focused window with master
+#   xmonad-layout view N       mod-N: greedyView, monitors swap workspaces
 PATH=/opt/homebrew/bin:/usr/local/bin:$PATH
 
 focused() { aerospace list-windows --focused --format "%{$1}"; }
@@ -44,8 +45,24 @@ case "$1" in
     n=$((i - 1))
     while [ $n -gt 0 ]; do aerospace swap --window-id "$master" dfs-next; n=$((n - 1)); done
     ;;
+  view)
+    # W.greedyView: if N is showing on the other monitor, the two monitors
+    # swap. Plain summon-workspace leaves that monitor an empty stub
+    # workspace (10, 11, ...) once 1-9 all have windows.
+    [ -n "$2" ] || exit 2
+    cur=$(aerospace list-workspaces --focused)
+    [ "$cur" = "$2" ] && exit 0
+    other=$(aerospace list-workspaces --all \
+      --format '%{workspace}|%{monitor-id}|%{workspace-is-visible}' |
+      awk -F'|' -v w="$2" '$1 == w && $3 == "true" { print $2 }')
+    aerospace summon-workspace "$2"
+    [ -n "$other" ] || exit 0
+    aerospace focus-monitor "$other"
+    aerospace summon-workspace "$cur"
+    aerospace workspace "$2"
+    ;;
   *)
-    echo "usage: xmonad-layout next|reset|swap-master" >&2
+    echo "usage: xmonad-layout next|reset|swap-master|view N" >&2
     exit 2
     ;;
 esac

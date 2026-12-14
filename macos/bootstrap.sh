@@ -115,7 +115,7 @@ for f in .zprofile .zshenv .tmux.conf .inputrc .ghci .haskeline; do
 done
 # Only what is useful on macOS; .local/share is deliberately not linked so
 # work-laptop app data doesn't end up in the dotfiles repo.
-for f in zsh aliasrc nvim alacritty wezterm lf git nix ctags flake8 gfold.toml stylua.toml; do
+for f in zsh aliasrc nvim alacritty wezterm lf git nix ctags flake8 pyradio sqruff gfold.toml stylua.toml; do
   [ -e "$repo/.config/$f" ] && link_tracked ".config/$f"
 done
 link_tracked .local/bin
@@ -135,6 +135,8 @@ step "macOS defaults"
 defaults write -g KeyRepeat -int 2
 defaults write -g InitialKeyRepeat -int 15
 defaults write -g ApplePressAndHoldEnabled -bool false
+# Top row sends F1–F12; Fn+key gives brightness/volume
+defaults write -g com.apple.keyboard.fnState -bool true
 # Ctrl+Cmd+drag anywhere in a window moves it, like xmonad's mod+drag
 defaults write -g NSWindowShouldDragOnGesture -bool true
 defaults write com.apple.dock autohide -bool true
