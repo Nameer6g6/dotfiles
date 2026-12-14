@@ -300,4 +300,4 @@ done
 unset f
 
 # opencode
-export PATH=/home/angron/.opencode/bin:$PATH
+export PATH="$HOME/.opencode/bin:$PATH"
