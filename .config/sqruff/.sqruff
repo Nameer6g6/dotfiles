@@ -4,6 +4,8 @@
 dialect = tsql
 # LT04 (comma position) and LT09 (one select target per line) aren't in core
 rules = core,LT04,LT09
+# Long VALUES rows stay on one line instead of half-wrapping
+max_line_length = 160
 
 # Haskell-style leading commas
 [sqruff:layout:type:comma]
