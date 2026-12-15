@@ -14,6 +14,10 @@
 # Left to Homebrew/pacman on purpose: GUI apps and anything other config
 # points at by path (gnupg, pinentry-mac, gopass for the browser bridge,
 # macOS GNU userland, gfold, zsh-syntax-highlighting).
+#
+# Package groups (see `paths` below): `common` installs on every system,
+# `linuxOnly` / `darwinOnly` install on exactly one OS family and are
+# skipped entirely on the other.
 {
   description = "Nameer's CLI packages, same on Arch and macOS";
 
@@ -33,7 +37,9 @@
           name = "dotfiles";
           # Packages nixpkgs doesn't build for this OS (e.g. Linux-only ones
           # on the Mac) are skipped instead of failing the whole profile
-          paths = pkgs.lib.filter (pkgs.lib.meta.availableOn pkgs.stdenv.hostPlatform) (with pkgs; [
+          paths = with pkgs; let
+            # Installed on every system (Arch + macOS + any Linux)
+            common = [
             # Terminal & shell
             tmux
             nix-your-shell # nix develop/shell drop into zsh, not bash
@@ -148,10 +154,26 @@
             pistol
             imgcat
             netcat-gnu
-            tagutil # Linux only
-            wkhtmltopdf # Linux only
-            dragon-drop # Linux only
-          ]);
+            ];
+
+            # Linux only (the Arch box): never installed on macOS
+            linuxOnly = [
+              tagutil
+              wkhtmltopdf
+              dragon-drop
+              libreoffice # office suite; nixpkgs marks it Linux-only
+            ];
+
+            # macOS only: never installed on Arch/Linux
+            darwinOnly = [ ];
+          in
+          # Safety net: anything nixpkgs doesn't build for the current platform
+          # is skipped instead of failing the whole profile
+          pkgs.lib.filter (pkgs.lib.meta.availableOn pkgs.stdenv.hostPlatform) (
+            common
+            ++ pkgs.lib.optionals pkgs.stdenv.isLinux linuxOnly
+            ++ pkgs.lib.optionals pkgs.stdenv.isDarwin darwinOnly
+          );
         };
       });
     };

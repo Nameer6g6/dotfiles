@@ -1,6 +1,6 @@
 #!/bin/sh
 git checkout master &&
-dotfiles="/home/hoaxdream/.config/work/diffs"
+dotfiles="$HOME/.config/work/diffs"
 project=$(basename $(pwd))
 diffdir="${dotfiles}/${project}_diffs/"
 olddiffdir="${dotfiles}/${project}_diffs/old/"
