@@ -78,6 +78,14 @@ return {
     "rest-nvim/rest.nvim",
     ft = "http",
     build = false,
+    keys = {
+      { "<leader>R", "", desc = "+rest", ft = "http" },
+      { "<leader>Rr", "<cmd>Rest run<cr>", desc = "Run request", ft = "http" },
+      { "<leader>Rl", "<cmd>Rest last<cr>", desc = "Rerun last request", ft = "http" },
+      { "<leader>Ro", "<cmd>Rest open<cr>", desc = "Open result pane", ft = "http" },
+      { "<leader>Re", "<cmd>Rest env select<cr>", desc = "Select .env file", ft = "http" },
+      { "<leader>Rc", "<cmd>Rest curl yank<cr>", desc = "Copy as curl", ft = "http" },
+    },
     dependencies = {
       "luarocks.nvim",
       { "j-hui/fidget.nvim", opts = {} },
