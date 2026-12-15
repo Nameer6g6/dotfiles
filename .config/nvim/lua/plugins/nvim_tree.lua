@@ -161,7 +161,9 @@ return {
           show_on_dirs = true,
           show_on_open_dirs = true,
           disable_for_dirs = {},
-          timeout = 400,
+          -- git status in big repos takes ~400ms; past the timeout nvim-tree
+          -- drops git icons for that repo (and stops hiding ignored bin/obj)
+          timeout = 2000,
           cygwin_support = false,
         },
         diagnostics = {

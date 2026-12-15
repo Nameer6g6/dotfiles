@@ -156,7 +156,7 @@
             netcat-gnu
             ];
 
-            # Linux only (the Arch box): never installed on macOS
+            # Linux only
             linuxOnly = [
               tagutil
               wkhtmltopdf
@@ -164,7 +164,7 @@
               libreoffice # office suite; nixpkgs marks it Linux-only
             ];
 
-            # macOS only: never installed on Arch/Linux
+            # macOS only
             darwinOnly = [ ];
           in
           # Safety net: anything nixpkgs doesn't build for the current platform
