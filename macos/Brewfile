@@ -41,6 +41,7 @@ brew "pinentry-mac"   # GUI passphrase prompt for gpg-agent
 
 # --- Apps ---
 cask "libreoffice"   # .docx/.xlsx/.pptx without MS Office
+cask "bruno"         # API client like Postman; collections are plain files, no account
 
 # --- Fonts ---
 cask "font-fira-code"
