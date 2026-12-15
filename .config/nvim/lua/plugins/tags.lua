@@ -11,7 +11,7 @@ return {
     cmd = "Outline",
     keys = { { "<leader>cs", "<cmd>Outline<cr>", desc = "Symbols Outline" } },
     opts = {
-      outline_window = { position = "right", width = 50, relative_width = true, auto_close = false },
+      outline_window = { position = "right", width = 10, relative_width = true, auto_close = false },
       preview_window = { auto_preview = false },
       symbol_folding = { auto_unfold = { hovered = true } },
       keymaps = {
